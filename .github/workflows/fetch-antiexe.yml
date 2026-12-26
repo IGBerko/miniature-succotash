@@ -1,3 +1,4 @@
+yaml
 name: Fetch AntiExe to Release
 
 on:
@@ -11,14 +12,12 @@ jobs:
     steps:
       - name: Download sample from source repo
         run: |
-          # Вставь прямую raw-ссылку на файл или архив из исходного репозитория
           curl -L "https://raw.githubusercontent.com/ytisf/theZoo/master/malware/Binaries/AntiExe.A/AntiExe.A.zip" -o AntiExe.A.zip
 
       - name: Upload to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Создаёт новый релиз v1.0.0; если релиз уже есть, используй gh release upload
-          gh release create v1.0.0 AntiExe.A.zip \
-            --title "v1.0.0" \
-            --notes "AntiExe sample for AV testing"
+          gh release view v1.0.0 --repo ${{ github.repository }} >/dev/null 2>&1 || \
+            gh release create v1.0.0 --repo ${{ github.repository }} --title "v1.0.0" --notes "AntiExe sample"
+          gh release upload v1.0.0 AntiExe.A.zip --repo ${{ github.repository }} --clobber
